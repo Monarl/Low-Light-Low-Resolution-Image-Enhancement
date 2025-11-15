@@ -1,0 +1,10 @@
+docker compose build
+docker compose up -d
+docker compose exec mambair bash
+conda env create -f environment.yaml
+conda init bash
+exec bash
+conda activate mambair
+python basicsr/train.py -opt options/train/mambairv2/train_MambaIRv2_lightSR_x4.yml
+
+Change yml file to use 1 gpu and double the batch size

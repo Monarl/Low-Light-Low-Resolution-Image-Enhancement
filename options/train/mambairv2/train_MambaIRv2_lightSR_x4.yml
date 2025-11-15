@@ -2,7 +2,7 @@
 name: MambaIRv2_lightSR_x4
 model_type: MambaIRv2LightModel
 scale: 4
-num_gpu: 2
+num_gpu: 1
 manual_seed: 10
 
 # dataset and data loader settings
@@ -12,9 +12,9 @@ datasets:
     name: DF2K
     type: PairedImageDataset
     dataroot_gt:
-      - /data2/guohang/dataset/DIV2K/DIV2K_train_HR
+      - /workspace/datasets/DIV2K/DIV2K_train_HR
     dataroot_lq:
-      - /data2/guohang/dataset/DIV2K/DIV2K_train_LR_bicubic/X4
+      - /workspace/datasets/DIV2K/DIV2K_train_LR_bicubic_X4/X4
     filename_tmpl: '{}x4'
     io_backend:
       type: disk
@@ -25,16 +25,16 @@ datasets:
 
     # data loader
     use_shuffle: true
-    num_worker_per_gpu: 8
-    batch_size_per_gpu: 16
+    num_worker_per_gpu: 4
+    batch_size_per_gpu: 4
     dataset_enlarge_ratio: 100
     prefetch_mode: ~
 
   val:
     name: Set14
     type: PairedImageDataset
-    dataroot_gt: /data2/guohang/dataset/ARTSR/Set14/HR
-    dataroot_lq: /data2/guohang/dataset/ARTSR/Set14/LR_bicubic/X4
+    dataroot_gt: /workspace/datasets/SR/Set14/HR
+    dataroot_lq: /workspace/datasets/SR/Set14/LR_bicubic/X4
     filename_tmpl: '{}x4'
     io_backend:
       type: disk
@@ -64,12 +64,12 @@ network_g:
 path:
   pretrain_network_g: ~
   strict_load_g: false
-  resume_state: ~
+  resume_state: /workspace/experiments/MambaIRv2_lightSR_x4/training_states/490000.state
 # training settings
 train:
   optim_g:
     type: Adam
-    lr: !!float 2e-4
+    lr: !!float 2.5e-5
     #lr: !!float 1e-4
     weight_decay: 0
     betas: [0.9, 0.99]

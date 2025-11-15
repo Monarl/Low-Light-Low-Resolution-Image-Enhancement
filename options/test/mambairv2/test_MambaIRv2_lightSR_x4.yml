@@ -9,8 +9,8 @@ datasets:
   test_1:  # the 1st test dataset
     name: Set5
     type: PairedImageDataset
-    dataroot_gt: /data2/guohang/dataset/ARTSR/Set5/HR 
-    dataroot_lq: /data2/guohang/dataset/ARTSR/Set5/LR_bicubic/X4 
+    dataroot_gt: /workspace/datasets/SR/Set5/HR 
+    dataroot_lq: /workspace/datasets/SR/Set5/LR_bicubic/X4 
     filename_tmpl: '{}x4'
     io_backend:
       type: disk
@@ -18,8 +18,8 @@ datasets:
   test_2:  # the 2nd test dataset
     name: Set14
     type: PairedImageDataset
-    dataroot_gt: /data2/guohang/dataset/ARTSR/Set14/HR 
-    dataroot_lq: /data2/guohang/dataset/ARTSR/Set14/LR_bicubic/X4 
+    dataroot_gt: /workspace/datasets/SR/Set14/HR 
+    dataroot_lq: /workspace/datasets/SR/Set14/LR_bicubic/X4 
     filename_tmpl: '{}x4'
     io_backend:
       type: disk
@@ -27,8 +27,8 @@ datasets:
   test_3:  # the 3rd test dataset
     name: B100
     type: PairedImageDataset
-    dataroot_gt: /data2/guohang/dataset/ARTSR/B100/HR 
-    dataroot_lq: /data2/guohang/dataset/ARTSR/B100/LR_bicubic/X4 
+    dataroot_gt: /workspace/datasets/SR/B100/HR 
+    dataroot_lq: /workspace/datasets/SR/B100/LR_bicubic/X4 
     filename_tmpl: '{}x4'
     io_backend:
       type: disk
@@ -36,8 +36,8 @@ datasets:
   test_4:  # the 4th test dataset
     name: Urban100
     type: PairedImageDataset
-    dataroot_gt: /data2/guohang/dataset/ARTSR/Urban100/HR 
-    dataroot_lq: /data2/guohang/dataset/ARTSR/Urban100/LR_bicubic/X4 
+    dataroot_gt: /workspace/datasets/SR/Urban100/HR 
+    dataroot_lq: /workspace/datasets/SR/Urban100/LR_bicubic/X4 
     filename_tmpl: '{}x4'
     io_backend:
       type: disk
@@ -45,8 +45,8 @@ datasets:
   test_5:  # the 5th test dataset
     name: Manga109
     type: PairedImageDataset
-    dataroot_gt: /data2/guohang/dataset/ARTSR/Manga109/HR 
-    dataroot_lq: /data2/guohang/dataset/ARTSR/Manga109/LR_bicubic/X4 
+    dataroot_gt: /workspace/datasets/SR/Manga109/HR 
+    dataroot_lq: /workspace/datasets/SR/Manga109/LR_bicubic/X4 
     filename_tmpl: '{}_LRBI_x4'
     io_backend:
       type: disk
@@ -74,7 +74,7 @@ network_g:
   
 # path
 path:
-  pretrain_network_g: /data2/guohang/pretrained/mambairv2/mambairv2_lightSR_x4.pth
+  pretrain_network_g: /workspace/experiments/pretrained_models/mambairv2_lightSR_x4.pth
   strict_load_g: true
 
 # validation settings
